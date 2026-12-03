@@ -1,0 +1,1 @@
+JetBrains Mono — SIL Open Font License 1.1. Source: github.com/JetBrains/JetBrainsMono (Copyright 2020 The JetBrains Mono Project Authors). Free for commercial use; may not be sold on its own.

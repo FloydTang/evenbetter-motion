@@ -1,0 +1,1 @@
+Noto Serif SC — SIL Open Font License 1.1. Source: github.com/google/fonts/tree/main/ofl/notoserifsc (Copyright 2017 Adobe / Google). Free for commercial use; may not be sold on its own.

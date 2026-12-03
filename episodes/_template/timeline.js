@@ -5,7 +5,7 @@ export default {
     { kind: 'talk', from: 0, to: 15, zoom: 1 },          // white-wall talk; zoom 1.06–1.12 hides jump cuts
     { kind: 'pane', from: 15, to: 18 },                  // blue pane opens behind the speaker, camera goes through
     { kind: 'dark', from: 18, to: 40 },                  // code-drawn world: line art, data, terminal
-    { kind: 'end', from: 40, to: 999, slogan: '把重复交给 AI，把时间还给真实世界', logo: 'assets/logo.png', noSubs: false },
+    { kind: 'end', from: 40, to: 999, slogan: '把重复交给 AI，把时间还给热爱', logo: 'assets/logo.png', noSubs: false },
   ],
   layers: [
     // hook: big word behind the person, a handwritten reaction

@@ -8,7 +8,7 @@ description: 半斤九两动效系统：把一条竖屏口播（白墙真人 + �
 一条片子 = 一段口播视频 + 一份 `episode.json`（保留哪几段）+ 一份 `timeline.js`（什么时候出现什么画面）。
 画面全部由代码按时间算出来（three.js + Chrome 无头渲染），同样的输入永远得到同样的画面，所以可以反复改、反复渲。
 
-先读 `docs/style-guide.md`（风格规矩），再读 `docs/timeline.md`（时间线字段）。踩过的坑在 `docs/lessons.md`。做封面时先读 [封面标准](docs/cover-guide.md)，打开近期同系列现用封面，按参考核对字体和居中 3:4 裁切。
+先读 `docs/quality-v2.md`（质感标准，2026-11-24 起优先），再读 `docs/style-guide.md`（风格规矩），再读 `docs/timeline.md`（时间线字段）。踩过的坑在 `docs/lessons.md`。做封面时先读 [封面标准](docs/cover-guide.md)（2026-12-03 起默认采用「纯无人 3D 实景底图 + 强关键词本地排字 + 真人实拍白边贴纸」三层混合架构，用 `tools/render_cover.mjs` 合成并实际看图复核）。
 
 ## 成片标准（用户定的，不要自行放宽）
 
@@ -20,7 +20,8 @@ description: 半斤九两动效系统：把一条竖屏口播（白墙真人 + �
 6. **音效只给看得见的动作**，低频重击全片最多 2 次。
 7. **每个特效都要讲清一件具体的事**，不做纯装饰。大转场（蓝窗）每条最多 1–2 次。
 8. **文案中英双语。** 内容同时发国内和海外：字幕一律中文在上、英文在下；大字、标签、段落角标、标题都配英文（`en` 字段）；另外导出中文、英文、双语三份 SRT。英文要自然地道，意译不直译，按海外观众能懂的方式说。
-9. **隐私**：真名、余额、密钥、对话框、客户名一律打码或裁掉；录屏里看不清是否敏感的，先问。
+9. **质感**：按 `docs/quality-v2.md`——宋体大字压在人头后面、深色场景人像抠出来站前面、细线直角、等宽标签；顶部标题必须有深色底板；不用胶囊标签、圆角底框字幕和手写字。参考实现 `episodes/20261124-m05-riemann/film.js`。
+10. **隐私**：真名、余额、密钥、对话框、客户名一律打码或裁掉；录屏里看不清是否敏感的，先问。
 
 ## 流程
 
@@ -37,7 +38,8 @@ description: 半斤九两动效系统：把一条竖屏口播（白墙真人 + �
 4. 剪辑表  在 episode.json 写 segs（保留的源时间段）。剪点落在词与词之间（看 tokens 的 s/e），
            删口误、重说、长停顿；目标 2 分半。先把剪辑表给用户确认。
            python tools/make_subs.py episodes/<ep>
-5. 抠像    python tools/prep_talk.py episodes/<ep>     # 原画帧、人像抠像、音量、头部跟踪
+5. 抠像    bash tools/matte_vision.sh episodes/<ep>    # 任何背景：Apple Vision 人像分割 + 音量 + 头部跟踪
+           （旧的 python tools/prep_talk.py 只适合纯白墙）
 6. 录屏    python tools/rec_segment.py episodes/<ep> ov 0 10 --crop W:H:X:Y --blur X:Y:W:H ...
            每个要用的录屏片段切一次；敏感区域用 --blur 烤进画面
 7. 时间线  写 timeline.js：shots（talk / pane / dark / end）+ layers（见 docs/timeline.md）
@@ -49,7 +51,7 @@ description: 半斤九两动效系统：把一条竖屏口播（白墙真人 + �
 11. 检查   1 秒一格的总览图 + 响度（目标约 -16 LUFS，峰值 ≤ -1.5 dB）+ 隐私逐屏复查，再交付
 ```
 
-需要封面时，按 [封面标准](docs/cover-guide.md) 通过字体和裁切检查，再交付发布素材。
+需要封面时，按 [封面标准](docs/cover-guide.md) 生成无人物无文字的 3:4 实景道具底图，用 `tools/render_cover.mjs` 叠加本地强关键词标题与实拍真人白边贴纸，通过四项缩略图自检后再交付发布素材。
 
 ## 交付时要告诉用户的
 

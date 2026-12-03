@@ -9,7 +9,7 @@ import { drawPane } from './kit.js';
 
 export const NOTO = '"Noto Sans SC"', SONG = '"Songti SC"', SERIF = 'Baskerville', TIMES = '"Times New Roman"';
 export const DARK = '#0b0c0e', INK = '#17191c', MUTED_D = '#8d9299', MUTED_L = '#6f6b62';
-export const SLOGAN = '把重复交给 AI，把时间还给真实世界。';
+export const SLOGAN = '把重复交给 AI，把时间还给热爱。';
 export const LOGO = { w: 860, h: 860, cy: 905, pane: [344, 860, 19], lineY: 1050 };
 export const rect = (x, y, w, h) => [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
 export const FLIP = [0, 1, 1, -1];
